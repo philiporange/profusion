@@ -36,7 +36,7 @@ Runtime dependency: `mmh3`. `requirements.txt` lists `mmh3` and `black`; `black`
 
 ## Basic Usage
 
-All constructors take keyword arguments only, except `MMCountingBloom`, which takes a required positional `name`. Inputs are `str` (encoded as UTF-8) or `bytes`.
+All constructors take keyword arguments only, except `MMCountingBloom`, which takes a required positional `name`. `Bloom`, `CountingBloom`, and `ScalableBloom` accept `str` (encoded as UTF-8) or `bytes`; `MMCountingBloom` accepts `str` only.
 
 ### Bloom
 
@@ -230,8 +230,8 @@ There are no environment variables or config files. Behaviour is controlled by t
 ## Troubleshooting
 
 - `BloomException: capacity must be > 0` / `error_ratio must be between 0 and 1`: a constructor argument is out of range.
-- `BloomException: Invalid type: counting bloom` (or similar) when constructing `CountingBloom(path=...)` or `ScalableBloom(path=...)` on an existing file: construct without `path` and call `load(path)`.
-- `BloomException: Input '<path>' contains incorrect bloom type`: the ZIP was written by a different filter class.
+- `BloomException: Input '<path>' contains incorrect bloom type`: the ZIP was written by a different filter class, or `CountingBloom(path=...)` / `ScalableBloom(path=...)` was constructed with an existing file (construct without `path` and call `load(path)` instead).
+- `BloomException: Invalid type: <type>`: `CountingBloom.load()` or `ScalableBloom.load()` was given a ZIP written by a different filter class.
 - `BloomException: Invalid file format: missing <key>`: the ZIP lacks an expected entry or metadata field.
 - `BloomException: bin_size must be > 0 and <= 255` (`MMCountingBloom`) or `bin_size must be > 0` (`CountingBloom`): `bin_size` is out of range.
 - `BloomException: 0 < max_error < 1`, `0 < error_decay_rate < 1`, `growth_factor must be >= 1`, `initial_size must be > 0`: invalid `ScalableBloom` parameter.
